@@ -214,6 +214,7 @@ echo "this is my second line >> files.txt
 
 This time text will be to the end of `files.txt`.
 
+  
 ### `|` — pipe, send output to another command
 
 The pipe `|` sends the output of one command into another command as its input. The second command then works on that output. This is covered in more detail in question 11.
@@ -231,6 +232,16 @@ This works in two parts:
 cat /etc/passwd | sort
 ```
 This sends the contents of /etc/passwd to sort, which displays the lines in alphabetical order.
+
+`ls -A -m ~ >> file_report.txt`
+
+Explanation:
+- ls lists files.
+- -A includes hidden files but excludes . and ...
+- -m separates the names with commas.
+- ~ represents your home directory.
+- >> appends the output without deleting existing content.
+- file_report.txt is the destination file.
 
 ---
 
@@ -252,6 +263,11 @@ ls >> notes.txt
 ```
 
 Each time, the new output goes at the end of `notes.txt`. If I used `>` by mistake, the old lines would be erased. So `>` only when I want a new file, and `>>` when I want to add to a file I already have.
+
+List all the files (including hidden but not the .. and .) in your home  directory in a comma-separated format and append the output to the file_report.txt file.
+```bash
+ls -A -m ~ >> file_report.txt
+```
 
 To check the result with:
 
@@ -387,6 +403,9 @@ The same job with brace expansion is shorter:
 ```bash
 mkdir {folder1,folder2,folder3}
 ```
+```bash
+mkdir asset{q1..}
+```
 Make a whole project structure in one command:
 
 ```bash
@@ -509,16 +528,8 @@ awk '{print $1}' names.txt
 
 Print only the first field or column from file `names.txt`.
 
-```bash
-awk '{print $2}' names.txt
-```
 
-Print only the second field or column.
 
-```bash
-awk '{print $1, $3}' employees.txt
-```
-Displays the first and third fields from every line.
 
 
 ### b. cat
@@ -612,11 +623,18 @@ Take the first field, with a colon as the separator. For `user:shanto`, this pri
 
 **Syntax:** `grep [options] pattern file`
 
+search for  more than one word:
+
 ```bash
-grep "72.56" names.txt
+grep -Ewn 'horror|love|scare' ~/Documents/Books/dracula.txt
 ```
 
-Find lines with `72.56` in them. This prints the line `72.56.105.12`.
+Display a list of users with the /bin/bash login shell
+
+```bash
+grep -i "/bin/bash" /etc/passwd
+grep -i $USER /etc/passwd
+```
 
 ```bash
 grep -i "shantonu" names.txt
@@ -632,7 +650,6 @@ Find `10.10` and show the line number with it.
 ```bash
 ls | grep txt
 ```
-
 List files, then keep only the lines with `txt` in them.
 
 ### f. head
@@ -884,3 +901,16 @@ tree /home/user/practice
 Show the tree for a folder using an absolute path.
 
 ---
+
+To check how many directories are in your home directory:
+`ls -lA ~ | grep '^d' | wc -l`
+
+
+Add text between the fields and save to a new file with `awk` command:
+```bash
+awk -F: '{print "The user: " $1 " logs in with: " $7 " and their home directory is: " $6}' /etc/passwd > report_users.txt
+```
+Then use awk to modify the output so that it shows: username = login shell:
+```bash
+grep '/bin/bash$' /etc/passwd | awk -F: '{print $1 " = " $7}'
+```
