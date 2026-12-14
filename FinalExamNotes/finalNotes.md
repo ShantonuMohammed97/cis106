@@ -530,8 +530,6 @@ Print only the first field or column from file `names.txt`.
 
 
 
-
-
 ### b. cat
 
 **Definition:** `cat` displays, combines, or creates text files.
