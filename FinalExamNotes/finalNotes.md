@@ -526,8 +526,18 @@ echo -e "Previous working directory:\t$OLDPWD"
 awk '{print $1}' names.txt
 ```
 
-Print only the first field or column from file `names.txt`.
+Print only the first field or column from file `names.txt`.Understanding AWK Fields and Variables
 
+    $0 - Represents the entire current record (line).
+    $1 - Represents the first field.
+    $2 - Represents the second field.
+    $NF - Represents the last field.
+    NF - Represents the number of fields in the current record.
+    NR - Represents the total record number processed so far.
+    FS - Represents the input field separator.
+    OFS - Represents the output field separator.
+    BEGIN - Executes commands before processing input.
+    END - Executes commands after processing all input.
 
 
 ### b. cat
